@@ -1,0 +1,5 @@
+# Weekly Gazette administration update: Sundays at 21:10 UK, inside the 21:00-07:00
+# crawl window the fair use policy asks crawlers to use.
+CRON_TZ=Europe/London
+GAZETTE_CONTACT=you@your-company.co.uk
+10 21 * * 0 /home/factory-user/repos/gazette-admin-watch/scripts/weekly_update.sh

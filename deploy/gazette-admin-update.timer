@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Gazette administration update weekly inside the night crawl window
+
+[Timer]
+OnCalendar=Sun *-*-* 21:10:00 Europe/London
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

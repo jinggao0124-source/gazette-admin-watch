@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UK administrations (Gazette 2410){% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">UK administrations</a>
+  <nav>
+    <a href="{{ url_for('index') }}">Search</a>
+    <a href="{{ url_for('status') }}">Data status</a>
+  </nav>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <p>Source: The Gazette notice code 2410 (appointment of administrators) and Companies
+     House company data. Contains public sector information licensed under the Open
+     Government Licence v3.0.</p>
+</footer>
+</body>
+</html>

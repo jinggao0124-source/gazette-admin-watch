@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Data status</h1>
+{% if not stats.last_update_through %}
+<p><strong>历史数据尚未下载完成 / Historical download is incomplete.</strong></p>
+{% endif %}
+<dl class="detail">
+  {% for key, value in stats.items() %}
+  <dt>{{ key.replace('_', ' ') }}</dt><dd>{{ value if value is not none else '—' }}</dd>
+  {% endfor %}
+</dl>
+<h2>Recent sync runs</h2>
+<table>
+  <thead>
+    <tr><th>Kind</th><th>Started</th><th>Finished</th><th>Range</th><th>Seen</th>
+        <th>New</th><th>Updated</th><th>Companies</th><th>Requests</th><th>Status</th><th>Message</th></tr>
+  </thead>
+  <tbody>
+  {% for run in runs %}
+    <tr>
+      <td>{{ run['kind'] }}</td><td>{{ run['started_at'] }}</td><td>{{ run['finished_at'] or '—' }}</td>
+      <td>{{ run['from_date'] }} → {{ run['to_date'] }}</td>
+      <td>{{ run['notices_seen'] }}</td><td>{{ run['notices_new'] }}</td>
+      <td>{{ run['notices_updated'] }}</td><td>{{ run['companies_enriched'] }}</td>
+      <td>{{ run['requests'] }}</td><td>{{ run['status'] }}</td><td>{{ run['message'] or '' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="11">No runs recorded yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

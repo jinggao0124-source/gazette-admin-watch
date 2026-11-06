@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not stats.last_update_through %}
+<p role="status"><strong>历史数据尚未下载完成 / Historical download is incomplete.</strong>
+当前结果只是已下载的部分数据，不能代表全部公司。请安装自动更新，并查看 Data status。
+</p>
+{% endif %}
+<form class="filters" method="get" action="{{ url_for('index') }}">
+  <div class="row">
+    <label>Search text
+      <input type="search" name="q" value="{{ filters.q or '' }}"
+             placeholder="company name, number, industry or notice text">
+    </label>
+    <label>Date basis
+      <select name="date_basis">
+        <option value="appointment" {% if filters.date_basis == 'appointment' %}selected{% endif %}>Administration date</option>
+        <option value="publication" {% if filters.date_basis == 'publication' %}selected{% endif %}>Publication date</option>
+      </select>
+    </label>
+    <label>Year
+      <select name="year">
+        <option value="">All years</option>
+        {% for year in facets.years %}
+        <option value="{{ year }}" {% if filters.year and filters.year|string == year %}selected{% endif %}>{{ year }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Month
+      <select name="month">
+        <option value="">All months</option>
+        {% for number, name in facets.months %}
+        <option value="{{ number }}" {% if filters.month == number %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <label>Industry (SIC section)
+      <select name="sic_section">
+        <option value="">All industries</option>
+        {% for section in facets.sic_sections %}
+        <option value="{{ section.value }}" {% if filters.sic_section == section.value %}selected{% endif %}>
+          {{ section.value }} — {{ section.label }} ({{ section.count }})
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>SIC code
+      <select name="sic_code">
+        <option value="">Any SIC code</option>
+        {% for code in facets.top_sic_codes %}
+        <option value="{{ code.value }}" {% if filters.sic_code == code.value %}selected{% endif %}>
+          {{ code.value }} — {{ code.label or 'unknown' }} ({{ code.count }})
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Legal form
+      <select name="company_type">
+        <option value="">All legal forms</option>
+        {% for type in facets.company_types %}
+        <option value="{{ type.value }}" {% if filters.company_type == type.value %}selected{% endif %}>
+          {{ type.value }} ({{ type.count }})
+        </option>
+        {% endfor %}
+        <option value="unknown" {% if filters.company_type == 'unknown' %}selected{% endif %}>Not yet enriched</option>
+      </select>
+    </label>
+    <label>Postcode or area
+      <input type="text" name="postcode" value="{{ filters.postcode or '' }}" placeholder="e.g. M1 or SW1A 1AA">
+    </label>
+  </div>
+  <div class="row">
+    <label>From date <input type="date" name="date_from" value="{{ filters.date_from or '' }}"></label>
+    <label>To date <input type="date" name="date_to" value="{{ filters.date_to or '' }}"></label>
+    <label>Sort
+      <select name="sort">
+        <option value="date_desc" {% if filters.sort == 'date_desc' %}selected{% endif %}>Newest first</option>
+        <option value="date_asc" {% if filters.sort == 'date_asc' %}selected{% endif %}>Oldest first</option>
+        <option value="name_asc" {% if filters.sort == 'name_asc' %}selected{% endif %}>Company A-Z</option>
+        <option value="name_desc" {% if filters.sort == 'name_desc' %}selected{% endif %}>Company Z-A</option>
+      </select>
+    </label>
+    <label>Per page
+      <select name="limit">
+        {% for size in [25, 50, 100, 250] %}
+        <option value="{{ size }}" {% if filters.limit == size %}selected{% endif %}>{{ size }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="actions">
+      <button type="submit">Search</button>
+      <a class="button" href="{{ url_for('index') }}">Reset</a>
+    </div>
+  </div>
+</form>
+
+<section class="results">
+  <p class="summary">
+    <strong>{{ total }}</strong> matching company records
+    {% if total %} — page {{ page }} of {{ pages }}{% endif %}
+    <a class="button" href="{{ url_for('export_csv') }}?{{ base_query }}">Download CSV</a>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Number</th>
+        <th>Administration date</th>
+        <th>Published</th>
+        <th>Description / nature of business</th>
+        <th>SIC codes</th>
+        <th>Legal form</th>
+        <th>Registered address</th>
+        <th>Notice</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td class="company">{{ row['company_name'] or '—' }}</td>
+        <td>{{ row['company_number'] or '—' }}</td>
+        <td>{{ row['appointment_date'] or '—' }}</td>
+        <td>{{ row['published_date'] or '—' }}</td>
+        <td>{{ row['nature_of_business'] or '—' }}</td>
+        <td class="sic">{{ row['sic_codes'] or '—' }}</td>
+        <td>{{ row['company_type'] or '—' }}</td>
+        <td class="address">
+          {{ row['current_registered_address'] or row['registered_office'] or '—' }}
+        </td>
+        <td><a href="{{ url_for('notice_detail', notice_id=row['notice_id']) }}">view</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9">No records match these filters.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <nav class="pager">
+    {% if filters.offset > 0 %}
+      <a href="?{{ base_query }}&offset={{ filters.offset - filters.limit }}">Previous</a>
+    {% endif %}
+    {% if filters.offset + filters.limit < total %}
+      <a href="?{{ base_query }}&offset={{ filters.offset + filters.limit }}">Next</a>
+    {% endif %}
+  </nav>
+</section>
+{% endblock %}

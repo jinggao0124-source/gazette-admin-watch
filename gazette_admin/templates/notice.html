@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notice {{ notice['notice_id'] }}</h1>
+<dl class="detail">
+  <dt>Administration date</dt><dd>{{ notice['appointment_date'] or 'not stated' }}</dd>
+  <dt>Publication date</dt><dd>{{ notice['published_date'] }}</dd>
+  <dt>Court</dt><dd>{{ notice['court_name'] or '—' }} {{ notice['court_case'] or '' }}</dd>
+  <dt>Gazette</dt>
+  <dd>
+    {{ notice['edition'] or '' }} {{ notice['issue_number'] or '' }}
+    <a href="{{ notice['notice_url'] }}" target="_blank" rel="noopener">original notice</a>
+  </dd>
+</dl>
+
+{% for company in companies %}
+<section class="card">
+  <h2>{{ company['company_name'] or 'Unnamed company' }}</h2>
+  <dl class="detail">
+    <dt>Company number</dt><dd>{{ company['company_number'] or '—' }}</dd>
+    <dt>Nature of business (notice)</dt><dd>{{ company['nature_of_business'] or '—' }}</dd>
+    <dt>SIC codes</dt><dd>{{ company['sic_codes'] or 'not enriched yet' }}</dd>
+    <dt>Legal form</dt><dd>{{ company['company_type'] or '—' }}</dd>
+    <dt>Registered office (as published)</dt><dd>{{ company['registered_office'] or '—' }}</dd>
+    <dt>Registered address (current)</dt><dd>{{ company['current_registered_address'] or '—' }}</dd>
+    <dt>Principal trading address</dt><dd>{{ company['principal_trading_address'] or '—' }}</dd>
+    <dt>Incorporated</dt><dd>{{ company['incorporation_date'] or '—' }}</dd>
+    <dt>Company data source</dt><dd>{{ company['company_source'] or '—' }}</dd>
+  </dl>
+</section>
+{% endfor %}
+
+<section class="card">
+  <h2>Notice text</h2>
+  <p class="notice-text">{{ notice['notice_text'] }}</p>
+</section>
+<p><a href="{{ url_for('index') }}">Back to search</a></p>
+{% endblock %}

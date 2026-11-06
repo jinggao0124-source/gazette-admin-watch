@@ -1,0 +1,9 @@
+.venv/
+.venv-probe/
+data/
+logs/
+__pycache__/
+*.pyc
+.env
+settings.json
+dist/

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notice {{ notice_id }} not found</h1>
+<p>This notice is not in the local database yet.</p>
+<p><a href="{{ url_for('index') }}">Back to search</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly update of UK administration notices from The Gazette
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/factory-user/repos/gazette-admin-watch
+Environment=GAZETTE_CONTACT=you@your-company.co.uk
+# Optional: Environment=COMPANIES_HOUSE_API_KEY=...
+ExecStart=/home/factory-user/repos/gazette-admin-watch/scripts/weekly_update.sh

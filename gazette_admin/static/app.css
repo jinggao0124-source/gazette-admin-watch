@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --line: #d7d7dc; --accent: #0b5cab; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { display: flex; gap: 1.5rem; align-items: baseline; padding: .9rem 1.25rem;
+  border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; text-decoration: none; color: inherit; }
+nav a { margin-right: 1rem; color: var(--accent); }
+main { padding: 1.25rem; }
+form.filters { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+form.filters .row { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-bottom: .75rem; }
+form.filters label { display: flex; flex-direction: column; font-size: .82rem;
+  text-transform: uppercase; letter-spacing: .03em; color: #666; gap: .25rem; }
+form.filters input, form.filters select { font-size: .95rem; padding: .4rem; min-width: 11rem;
+  border: 1px solid var(--line); border-radius: 5px; text-transform: none; }
+form.filters input[type=search] { min-width: 22rem; }
+.actions { display: flex; align-items: flex-end; gap: .5rem; }
+button, .button { font-size: .9rem; padding: .45rem .9rem; border-radius: 5px;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer;
+  text-decoration: none; }
+.button { background: transparent; color: var(--accent); }
+.summary { display: flex; align-items: center; gap: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line);
+  vertical-align: top; }
+th { background: rgba(0,0,0,.04); position: sticky; top: 0; }
+td.company { font-weight: 600; }
+td.sic, td.address { max-width: 22rem; }
+.pager { display: flex; gap: 1rem; margin: 1rem 0; }
+dl.detail { display: grid; grid-template-columns: 16rem 1fr; gap: .3rem 1rem; }
+dl.detail dt { color: #666; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.notice-text { white-space: pre-wrap; }
+footer { padding: 1rem 1.25rem; border-top: 1px solid var(--line); color: #666; font-size: .8rem; }
