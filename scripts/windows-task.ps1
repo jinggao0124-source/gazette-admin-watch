@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 try {
     $root = Split-Path -Parent $PSScriptRoot
-    $python = Join-Path $root ".venv\Scripts\python.exe"
+    $python = Join-Path $root ".venv\Scripts\pythonw.exe"
     $sha = [System.Security.Cryptography.SHA256]::Create()
     $hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($root.ToLowerInvariant()))).Replace("-", "").Substring(0, 12)
     $name = "GazetteAdminWatch-$hash"
